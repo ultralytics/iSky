@@ -1,8 +1,6 @@
 # AGENTS.md
 
-This file provides guidance to AI coding agents (Claude Code, etc.) when working with code in this repository. CLAUDE.md is a symlink to this file.
-
-Ultralytics iSky is an AGPL-3.0 licensed iOS app that applies real-time neural style transfer to the live iPhone and iPad camera feed, rendering the world in five famous painting styles. It is a pure Swift, UIKit and storyboard app built with Xcode (`iSky.xcodeproj`) that runs Core ML style-transfer models through Vision.
+Ultralytics iSky: a UIKit/storyboard iOS app (Swift 5) that runs five Core ML style-transfer models on the live camera feed through Vision.
 
 ## Core Principles (CRITICAL)
 
@@ -28,8 +26,18 @@ After opening a PR:
 4. Never fight other commits: Ultralytics Actions pushes auto-format and header commits, and multiple users may work on the same PR. `git pull --rebase` before pushing; never reset or revert commits you did not author.
 5. After the PR merges, clean up: remove local worktrees and branches for it, then `git checkout main && git pull`.
 
-## Architecture
+## Commands
 
-- `Source/Model.swift` enumerates the five styles and maps each to its generated Core ML class; `Source/ModelExecutor.swift` wraps the model in a `VNCoreMLRequest` and runs it on a dedicated dispatch queue.
-- `Source/CameraViewController1.swift` owns the `AVCaptureSession` and drives the storyboard scene in `Resources/`. `Source/CameraViewController2.swift`, `Source/Model2.swift`, and `Resources/SecondViewController.swift` are not in the Xcode target and never build, so the live camera path is `CameraViewController1.swift` alone.
-- The five `.mlmodel` files the Xcode project references are gitignored and are not distributed with this repository, so a fresh clone needs them added before it will build.
+- No build or test CI: `format.yml` (macOS) runs only Prettier, `swift-format --in-place --recursive .`, codespell, and lychee.
+- Build in Xcode (`iSky.xcodeproj`, scheme `ONNXLive`) after placing the five gitignored `.mlmodel` files in `Models/` at the repo root.
+
+## Where to look
+
+- Styles, cycle order, names → `Source/Model.swift`; `starrynight()`, `candy()`, etc. are Core ML codegen classes, not undefined symbols.
+- Vision request and queue → `Source/ModelExecutor.swift`.
+- Camera session, tap-to-switch, play/pause/share/save → `Source/CameraViewController1.swift`, wired from `Resources/Main.storyboard`.
+
+## Pitfalls
+
+- `Source/CameraViewController2.swift`, `Source/Model2.swift`, and `Resources/SecondViewController.swift` are not in the `iSky` target; edits there have no effect.
+- Keep legacy identifiers (bundle ID `com.ultralytics.iPrism`, scheme `ONNXLive`) and the Facebook/Microsoft MIT notices in the Swift sources.

@@ -43,7 +43,7 @@ Ensure you have the following before you start:
 - **Xcode:** The Ultralytics iSky iOS App requires Xcode installed on your macOS machine. Download the latest version from the [Mac App Store](https://apps.apple.com/us/app/xcode/id497799835).
 - **An iOS Device:** For testing the app, you'll need an iPhone or iPad running iOS 12.0 or later, matching the app target's deployment setting.
 - **An Apple Developer Account:** A free [Apple Developer account](https://developer.apple.com/) is sufficient for testing the app on your own device.
-- **Core ML Style Models:** The five style-transfer models the Xcode project expects (`candy.mlmodel`, `mosaic.mlmodel`, `rain_princess.mlmodel`, `starrynight.mlmodel`, and `udnie.mlmodel`) are not distributed with this repository. Add them to the project before building.
+- **Core ML Style Models:** The five style-transfer models the Xcode project expects (`candy.mlmodel`, `mosaic.mlmodel`, `rain_princess.mlmodel`, `starrynight.mlmodel`, and `udnie.mlmodel`) are not distributed with this repository. Place them in a `Models/` folder at the repository root, where the Xcode project references them, before building.
 
 ### Installation
 
@@ -59,7 +59,7 @@ Ensure you have the following before you start:
     Navigate to the cloned directory and open the `iSky.xcodeproj` file. This will launch the project in Xcode.
 
     <p align="center">
-    <img width="50%" src="https://github.com/ultralytics/ultralytics/assets/26833433/e0053238-4a7c-4d18-8720-6ce24c73dea0" alt="XCode load project screenshot">
+    <img width="50%" src="https://github.com/ultralytics/ultralytics/assets/26833433/e0053238-4a7c-4d18-8720-6ce24c73dea0" alt="Xcode load project screenshot">
     </p>
 
     In Xcode, navigate to the project's target settings. Under the "Signing & Capabilities" tab, select your Apple Developer account to sign the app.
@@ -68,7 +68,7 @@ Ensure you have the following before you start:
     Connect your iOS device to your Mac via USB. Select your device from the list of run targets in Xcode (next to the stop button). Press the Run button (▶) to build and install the app on your device.
 
     <p align="center">
-    <img width="100%" src="https://github.com/ultralytics/ultralytics/assets/26833433/d2c6a7b7-fa8b-4130-a57f-4241f7a42ff2" alt="Ultralytics YOLO XCode screenshot">
+    <img width="100%" src="https://github.com/ultralytics/ultralytics/assets/26833433/d2c6a7b7-fa8b-4130-a57f-4241f7a42ff2" alt="Ultralytics YOLO Xcode screenshot">
     </p>
 
 ## 🚀 Usage
@@ -77,9 +77,9 @@ The Ultralytics iSky iOS App is designed for intuitive use:
 
 - **Tap the screen to cycle through 5 different painting styles:**
   - Van Gogh's [Starry Night](https://en.wikipedia.org/wiki/The_Starry_Night)
+  - Natasha Westcoat's Candy
   - Mosaic
   - Leonid Afremov's Rain Princess
-  - Natasha Westcoat's Candie
   - Francis Picabia's Udnie
 - **Pause and Play live video:** Control the live video feed with a simple tap on the pause/play button.
 - **Share your art:** Use the share button to capture the current view and share your transformed world with friends and family!
