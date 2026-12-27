@@ -77,7 +77,7 @@ The Ultralytics iSky iOS App is designed for intuitive use:
 
 - **Tap the screen to cycle through 5 different painting styles:**
   - Van Gogh's [Starry Night](https://en.wikipedia.org/wiki/The_Starry_Night)
-  - Natasha Westcoat's Candy
+  - Natasha Wescoat's Candy
   - Mosaic
   - Leonid Afremov's Rain Princess
   - Francis Picabia's Udnie

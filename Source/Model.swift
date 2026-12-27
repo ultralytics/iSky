@@ -40,7 +40,7 @@ enum Model {
   var artist: String {
     switch self {
     case .StarryNight: return "Vincent Van Gogh"
-    case .Candy: return "Natasha Westcoat"
+    case .Candy: return "Natasha Wescoat"
     case .Mosaic: return ""
     case .RainPrincess: return "Leonid Afremov"
     case .Udnie: return "Francis Picabia"
