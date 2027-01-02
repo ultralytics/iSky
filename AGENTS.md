@@ -39,7 +39,7 @@ Work on a feature branch in a new git worktree (`git fetch origin main && git wo
 There is no build or test CI, so a green PR says nothing about whether the app compiles. Build the `ONNXLive` scheme in Xcode yourself. A fresh clone does not build as it is:
 
 - The five `.mlmodel` files are gitignored and not published. The README lists their names, and they go in `Models/`. To check that code compiles, small image-to-image placeholder models with those names are enough, but they say nothing about the styles.
-- The target also copies `logo name 2000 × 2000.png` from a `Downloads` folder outside the repository. That reference is stale: the repository has its own copy in `Resources/Images/`, and the app builds without the reference.
+- The target copies the launch screen's `logo name 2000 × 2000.png` from a `Downloads` folder outside the repository, not from `Resources/Images/`, where the repository has its own copy. Point the build entry at that copy. Deleting the entry also makes the build pass, but the launch screen loses its logo.
 - Xcode 27 rejects the iOS 12.0 deployment target. For a local check, pass `IPHONEOS_DEPLOYMENT_TARGET=15.0` to `xcodebuild`. Raising it in the project drops support for older devices, which is a maintainer's decision.
 
 ## Names that must not change
